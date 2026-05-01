@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letheon Care — Avaliação Pré-Anestésica</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#0f2240;--teal:#1a7a6e;--tl:#22a898;--gold:#c9973a;--cream:#f8f4ee;--warm:#fdfbf8;--bd:#ddd8d0;--tx:#1c1c1c;--mu:#5a5a5a}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--tx);min-height:100vh}
+.hdr{background:var(--navy);color:#fff;padding:20px 18px 16px}
+.hdr-tag{font-size:15px;letter-spacing:2px;text-transform:uppercase;color:#e8b96a;margin-bottom:5px;font-weight:600;font-family:Georgia,serif}
+.hdr-t{font-family:Georgia,serif;font-size:21px;font-weight:700;margin-bottom:3px}
+.hdr-s{font-size:12px;color:rgba(255,255,255,.5)}
+.prog{background:var(--navy);padding:0 18px 13px}
+.pb{display:flex;gap:4px}
+.ps{height:4px;border-radius:2px;background:rgba(255,255,255,.18);transition:all .3s;flex:1}
+.ps.dn{background:var(--tl)}.ps.ac{background:#e8b96a;flex:2}
+.pl{font-size:11px;color:rgba(255,255,255,.4);margin-top:4px;text-align:right}
+main{max-width:720px;margin:0 auto;padding:18px 13px 60px}
+.card{background:var(--warm);border-radius:12px;border:1px solid var(--bd);margin-bottom:18px;overflow:hidden;display:none}
+.card.ac{display:block;animation:fi .3s ease}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ch{padding:14px 18px 11px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:11px}
+.ci{width:34px;height:34px;border-radius:8px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ct{font-family:Georgia,serif;font-size:16px;font-weight:600}
+.cs{font-size:12px;color:var(--mu);margin-top:1px}
+.cb{padding:16px 18px}
+.fi{margin-bottom:16px}
+.fi label{display:block;font-size:14px;font-weight:500;margin-bottom:5px;line-height:1.4}
+.hint{display:block;font-size:12px;font-weight:300;color:var(--mu);margin-top:2px}
+input[type=text],input[type=number],textarea{width:100%;padding:10px 12px;border:1.5px solid var(--bd);border-radius:8px;font-family:inherit;font-size:14px;background:#fff;outline:none}
+input:focus,textarea:focus{border-color:var(--teal)}
+textarea{resize:vertical}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}
+.hd{text-align:center;font-family:Georgia,serif;font-size:30px;font-weight:700;color:var(--navy);margin-bottom:7px}
+.hd span{font-size:15px;font-weight:400;color:var(--mu)}
+.hl{display:flex;justify-content:space-between;font-size:11px;color:var(--mu);margin-top:3px}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+@media(max-width:460px){.tc{grid-template-columns:1fr}}
+.rg,.cg{display:flex;flex-direction:column;gap:7px}
+.rg.il,.cg.il{flex-direction:row;flex-wrap:wrap}
+.op{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:8px;cursor:pointer;border:1.5px solid var(--bd);background:#fff;font-size:14px;font-weight:400;color:var(--tx);font-family:inherit;text-align:left;transition:all .15s;width:100%}
+.op.sl{border:2px solid var(--teal);background:#e6f6f3;color:var(--teal);font-weight:600}
+.od{width:15px;height:15px;border-radius:50%;border:2px solid #ccc;flex-shrink:0;transition:all .15s}
+.op.sl .od{border:5px solid var(--teal)}
+.ob{width:15px;height:15px;border-radius:4px;border:2px solid #ccc;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.op.sl .ob{border-color:var(--teal);background:var(--teal)}
+.ok{color:#fff;font-size:10px;font-weight:700;display:none}
+.op.sl .ok{display:block}
+.sh{font-size:13px;font-weight:600;color:var(--navy);margin-bottom:10px;margin-top:3px;padding-left:9px;border-left:3px solid var(--gold)}
+.dv{border:none;border-top:1px solid var(--bd);margin:16px 0}
+.ib{background:#f0f4fa;border:1.5px solid #a8c4e8;border-radius:10px;padding:12px 14px;margin-bottom:10px;font-size:13px;color:#1a4a7a;line-height:1.6}
+.wb{background:#fff8e6;border:1px solid #f0d080;border-radius:6px;padding:7px 9px;font-size:12px;color:#8a5500;margin-bottom:9px}
+.br{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;flex-wrap:wrap}
+.btn{padding:10px 22px;border-radius:8px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:none}
+.bp{background:var(--navy);color:#fff}
+.bs{background:transparent;color:var(--navy);border:1.5px solid var(--navy)}
+.bt{background:var(--teal);color:#fff}
+.bw{background:#25d366;color:#fff}
+.mc{border:1.5px solid var(--bd);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.mc.gp{border-color:#f0d060}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:11px 15px;background:#fff;cursor:pointer;font-size:14px;font-weight:500;border:none;width:100%;font-family:inherit;text-align:left}
+.mc.gp .mh{background:#fffbf0}
+.ma{font-size:11px;color:#aaa;transition:transform .2s;display:inline-block}
+.ma.op{transform:rotate(180deg)}
+.mb{display:none;padding:9px 13px 13px;border-top:1px solid var(--bd)}
+.mb.op{display:block}
+.mg{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:5px}
+.mp{display:flex;align-items:flex-start;gap:7px;padding:7px 9px;border-radius:8px;cursor:pointer;border:1.5px solid var(--bd);background:#fff;font-family:inherit;text-align:left;transition:all .15s;width:100%}
+.mp.sl{border:2px solid var(--teal);background:#e6f6f3}
+.mb2{width:13px;height:13px;border-radius:3px;border:2px solid #ccc;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center}
+.mp.sl .mb2{border-color:var(--teal);background:var(--teal)}
+.mc2{color:#fff;font-size:9px;font-weight:700;display:none}
+.mp.sl .mc2{display:block}
+.mn{font-size:13px;font-weight:500;color:var(--tx);display:block}
+.mp.sl .mn{color:var(--teal)}
+.mbr{font-size:11px;color:var(--mu)}
+.badge{background:var(--teal);color:#fff;border-radius:10px;padding:1px 7px;font-size:11px;margin-left:5px}
+.ri{display:flex;gap:9px;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.rk{color:var(--mu);min-width:125px;flex-shrink:0}
+.rv{color:var(--tx);font-weight:500;flex:1}
+.sc{text-align:center;padding:6px 0 14px}
+.se{font-size:42px;margin-bottom:9px}
+.st{font-size:16px;font-weight:600;color:var(--navy);margin-bottom:5px}
+.ss{font-size:14px;color:var(--mu);line-height:1.7;margin-bottom:20px}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+.bob{animation:bob 1.2s ease-in-out infinite;display:inline-block;font-size:20px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="hdr-tag">Letheon Care</div>
+  <div class="hdr-t">Avaliação Pré-Anestésica</div>
+  <div class="hdr-s">Preencha com atenção. Suas respostas são confidenciais.</div>
+</div>
+<div class="prog" id="PA">
+  <div class="pb" id="PB"></div>
+  <div class="pl" id="PL">Seção 1 de 6</div>
+</div>
+<main>
+
+<div class="card ac" id="s1">
+  <div class="ch"><div class="ci">👤</div><div><div class="ct">Identificação</div><div class="cs">Dados pessoais básicos</div></div></div>
+  <div class="cb">
+    <div class="tc">
+      <div class="fi"><label>Nome completo</label><input type="text" id="nome" placeholder="Seu nome completo" oninput="D.nome=this.value"></div>
+      <div class="fi"><label>Data de nascimento</label><input type="text" id="nascimento" placeholder="DD/MM/AAAA" maxlength="10" oninput="mD(this,'nascimento')"></div>
+      <div class="fi"><label>Peso (kg)</label><input type="number" id="peso" placeholder="Ex: 72" oninput="D.peso=this.value"></div>
+    </div>
+    <div class="fi">
+      <label>Altura</label>
+      <div class="hd" id="HD">1,50 <span>m</span></div>
+      <input type="range" id="altura" min="0.80" max="2.20" step="0.01" value="1.50" oninput="uH(this.value)">
+      <div class="hl"><span>0,80 m</span><span>1,50 m</span><span>2,20 m</span></div>
+    </div>
+    <div class="fi"><label>Procedimento previsto<span class="hint">Se souber o nome, informe aqui</span></label><input type="text" id="procedimento" placeholder="Ex: colonoscopia, curetagem..." oninput="D.procedimento=this.value"></div>
+    <div class="fi">
+      <label>Sexo biológico</label>
+      <div class="rg il">
+        <button class="op" onclick="sR('sexo','M',this)"><span class="od"></span>Masculino</button>
+        <button class="op" onclick="sR('sexo','F',this)"><span class="od"></span>Feminino</button>
+      </div>
+    </div>
+    <div class="br"><button class="btn bp" onclick="gT(2)">Continuar →</button></div>
+  </div>
+</div>
+
+<div class="card" id="s2">
+  <div class="ch"><div class="ci">📋</div><div><div class="ct">Histórico de Saúde</div><div class="cs">Condições médicas e antecedentes</div></div></div>
+  <div class="cb">
+    <div class="fi">
+      <label>Tem alergia a algum medicamento?</label>
+      <div class="rg il">
+        <button class="op" onclick="sR('alergia','sim',this);sI('aq',true)"><span class="od"></span>Sim</button>
+        <button class="op" onclick="sR('alergia','nao',this);sI('aq',false)"><span class="od"></span>Não</button>
+      </div>
+    </div>
+    <div class="fi" id="aq" style="display:none"><label>Qual medicamento?<span class="hint">Descreva a alergia</span></label><input type="text" id="alergia_qual" placeholder="Ex: dipirona, penicilina..." oninput="D.alergia_qual=this.value"></div>
+    <div class="fi">
+      <label>Tem alergia a látex (borracha)?</label>
+      <div class="rg il">
+        <button class="op" onclick="sR('latex','sim',this)"><span class="od"></span>Sim</button>
+        <button class="op" onclick="sR('latex','nao',this)"><span class="od"></span>Não</button>
+        <button class="op" onclick="sR('latex','nao_sei',this)"><span class="od"></span>Não sei</button>
+      </div>
+    </div>
+    <div class="fi">
+      <label>Você tem alguma dessas condições? (pode marcar mais de uma)</label>
+      <div class="cg" id="cg">
+        <button class="op" onclick="sC('comorbidades','has',this)"><span class="ob"><span class="ok">✓</span></span>Hipertensão arterial</button>
+        <button class="op" onclick="sC('comorbidades','dm',this)"><span class="ob"><span class="ok">✓</span></span>Diabetes mellitus</button>
+        <button class="op" onclick="sC('comorbidades','ic',this)"><span class="ob"><span class="ok">✓</span></span>Insuficiência cardíaca</button>
+        <button class="op" onclick="sC('comorbidades','dac',this)"><span class="ob"><span class="ok">✓</span></span>Doença coronariana / infarto prévio / angina</button>
+        <button class="op" onclick="sC('comorbidades','avc',this)"><span class="ob"><span class="ok">✓</span></span>AVC (derrame cerebral) / Ataque isquêmico transitório</button>
+        <button class="op" onclick="sC('comorbidades','fa',this)"><span class="ob"><span class="ok">✓</span></span>Fibrilação atrial (FA)</button>
+        <button class="op" onclick="sC('comorbidades','arritmia',this)"><span class="ob"><span class="ok">✓</span></span>Outras arritmias cardíacas</button>
+        <button class="op" onclick="sC('comorbidades','dvp',this)"><span class="ob"><span class="ok">✓</span></span>Doença vascular periférica / problemas de circulação nas pernas</button>
+        <button class="op" onclick="sC('comorbidades','irc',this);sI('crb',D.comorbidades.includes('irc'))"><span class="ob"><span class="ok">✓</span></span>Doença renal crônica</button>
+        <button class="op" onclick="sC('comorbidades','pulm',this)"><span class="ob"><span class="ok">✓</span></span>Doença pulmonar (asma, enfisema, DPOC, apneia do sono)</button>
+        <button class="op" onclick="sC('comorbidades','outros_comorb',this)"><span class="ob"><span class="ok">✓</span></span>Outras condições — descreva abaixo</button>
+        <input type="text" id="outros_comorb_txt" placeholder="Ex: hipotireoidismo, lúpus, fibromialgia..." oninput="D.outros_comorb=this.value" style="margin-top:-2px;margin-bottom:4px">
+        <button class="op" onclick="sX('comorbidades','nenhuma',this,true)"><span class="ob"><span class="ok">✓</span></span>Nenhuma das anteriores</button>
+      </div>
+    </div>
+    <div id="crb" style="display:none;margin-bottom:10px">
+      <div class="ib">📋 Você marcou doença renal crônica. Seu último exame de creatinina estava:</div>
+      <div class="rg">
+        <button class="op" onclick="sR('creatinina','normal',this)"><span class="od"></span>Normal (até 1,2 mg/dL)</button>
+        <button class="op" onclick="sR('creatinina','alta',this)"><span class="od"></span>Alterado (acima de 1,2 mg/dL)</button>
+        <button class="op" onclick="sR('creatinina','nao_sei',this)"><span class="od"></span>Não sei / não tenho o resultado</button>
+      </div>
+    </div>
+    <div class="fi">
+      <label>Já teve algum problema com anestesia anteriormente?<span class="hint">Pode marcar mais de um</span></label>
+      <div class="cg" id="pg">
+        <button class="op" onclick="sX('prob_anest','nao',this,false)"><span class="ob"><span class="ok">✓</span></span>Não</button>
+        <button class="op" onclick="sX('prob_anest','nunca',this,false)"><span class="ob"><span class="ok">✓</span></span>Nunca fiz cirurgia</button>
+        <button class="op" onclick="sC('prob_anest','nvpo',this)"><span class="ob"><span class="ok">✓</span></span>Náuseas e vômitos</button>
+        <button class="op" onclick="sC('prob_anest','intubacao',this)"><span class="ob"><span class="ok">✓</span></span>Dificuldade de intubação</button>
+        <button class="op" onclick="sC('prob_anest','resp',this)"><span class="ob"><span class="ok">✓</span></span>Problemas respiratórios</button>
+        <button class="op" onclick="sC('prob_anest','consciencia',this)"><span class="ob"><span class="ok">✓</span></span>Consciência intraoperatória</button>
+        <button class="op" onclick="sC('prob_anest','hm',this)"><span class="ob"><span class="ok">✓</span></span>Hipertermia Maligna (ou história familiar)</button>
+        <button class="op" onclick="sC('prob_anest','outros_anest',this)"><span class="ob"><span class="ok">✓</span></span>Outros</button>
+      </div>
+    </div>
+    <div class="br"><button class="btn bs" onclick="gT(1)">← Voltar</button><button class="btn bp" onclick="gT(3)">Continuar →</button></div>
+  </div>
+</div>
+
+<div class="card" id="s3">
+  <div class="ch"><div class="ci">🚶</div><div><div class="ct">Capacidade Física</div><div class="cs">Como você se sente no dia a dia</div></div></div>
+  <div class="cb">
+    <div class="fi">
+      <label>Consegue subir um lance de escada ou caminhar 1-2 quarteirões sem sentir falta de ar ou dor no peito?</label>
+      <div class="rg">
+        <button class="op" onclick="sR('mets','sim',this)"><span class="od"></span>Sim, sem dificuldade</button>
+        <button class="op" onclick="sR('mets','dif',this)"><span class="od"></span>Com alguma dificuldade</button>
+        <button class="op" onclick="sR('mets','nao',this)"><span class="od"></span>Não consigo</button>
+      </div>
+    </div>
+    <div class="fi">
+      <label>Como você descreveria sua saúde geral?</label>
+      <div class="rg">
+        <button class="op" onclick="sR('saude_geral','muito_boa',this)"><span class="od"></span>Muito boa — pratico atividades sem limitação</button>
+        <button class="op" onclick="sR('saude_geral','boa',this)"><span class="od"></span>Boa — faço minhas atividades normalmente</button>
+        <button class="op" onclick="sR('saude_geral','regular',this)"><span class="od"></span>Regular — tenho algumas limitações</button>
+        <button class="op" onclick="sR('saude_geral','ruim',this)"><span class="od"></span>Ruim — tenho muitas limitações no dia a dia</button>
+      </div>
+    </div>
+    <div class="fi">
+      <label>Costuma sentir enjoo em viagens de carro, barco ou avião?</label>
+      <div class="rg il">
+        <button class="op" onclick="sR('cinetose','sim',this)"><span class="od"></span>Sim</button>
+        <button class="op" onclick="sR('cinetose','nao',this)"><span class="od"></span>Não</button>
+      </div>
+    </div>
+    <div class="fi">
+      <label>É fumante ou fumou nos últimos 2 anos?</label>
+      <div class="rg">
+        <button class="op" onclick="sR('fumante','nao',this)"><span class="od"></span>Não fumante</button>
+        <button class="op" onclick="sR('fumante','sim',this)"><span class="od"></span>Fumante / ex-fumante recente</button>
+      </div>
+    </div>
+    <div id="fs" style="display:none">
+      <hr class="dv">
+      <div class="sh">Perguntas adicionais — pacientes acima de 65 anos</div>
+      <div class="fi"><label>Nos últimos 12 meses, sentiu-se exausto ou sem energia com frequência?</label><div class="rg il"><button class="op" onclick="sR('exausto','sim',this)"><span class="od"></span>Sim</button><button class="op" onclick="sR('exausto','nao',this)"><span class="od"></span>Não</button></div></div>
+      <div class="fi"><label>Perdeu peso sem querer nos últimos 12 meses? (mais de 4,5 kg)</label><div class="rg il"><button class="op" onclick="sR('emagrecimento','sim',this)"><span class="od"></span>Sim</button><button class="op" onclick="sR('emagrecimento','nao',this)"><span class="od"></span>Não</button></div></div>
+      <div class="fi"><label>Tem dificuldade para andar rápido ou fazer atividades que antes fazia sem problema?</label><div class="rg il"><button class="op" onclick="sR('velocidade','sim',this)"><span class="od"></span>Sim</button><button class="op" onclick="sR('velocidade','nao',this)"><span class="od"></span>Não</button></div></div>
+      <div class="fi"><label>Pratica atividade física regularmente?</label><div class="rg il"><button class="op" onclick="sR('atividade','sim',this)"><span class="od"></span>Sim</button><button class="op" onclick="sR('atividade','nao',this)"><span class="od"></span>Não</button></div></div>
+    </div>
+    <div class="br"><button class="btn bs" onclick="gT(2)">← Voltar</button><button class="btn bp" onclick="gT(4)">Continuar →</button></div>
+  </div>
+</div>
+
+<div class="card" id="s4">
+  <div class="ch"><div class="ci">💊</div><div><div class="ct">Medicamentos em Uso</div><div class="cs">Selecione todos os que usa regularmente</div></div></div>
+  <div class="cb">
+    <p style="font-size:13px;color:var(--mu);margin-bottom:13px;line-height:1.5">Toque em cada categoria para expandir. Foque nos remédios prescritos por médico.</p>
+    <button class="op" id="NB" onclick="tN()" style="margin-bottom:11px;width:100%"><span class="ob"><span class="ok">✓</span></span>🚫 Não uso nenhum medicamento regularmente</button>
+    <div id="MA">
+      <div id="med-cats"></div>
+      <div class="fi" style="margin-top:12px"><label>Outro medicamento não listado?<span class="hint">Escreva o nome aqui</span></label><textarea id="med_outros" rows="2" placeholder="Ex: rivastigmina, metotrexato..." oninput="D.med_outros=this.value"></textarea></div>
+    </div>
+    <div class="br"><button class="btn bs" onclick="gT(3)">← Voltar</button><button class="btn bp" onclick="gT(5)">Continuar →</button></div>
+  </div>
+</div>
+
+<div class="card" id="s5">
+  <div class="ch"><div class="ci">📝</div><div><div class="ct">Informações Complementares</div><div class="cs">Quase lá!</div></div></div>
+  <div class="cb">
+    <div class="fi"><label>Tem alguma condição ou queixa que não mencionamos e que acha importante informar?</label><textarea id="obs" rows="3" placeholder="Escreva aqui..." oninput="D.obs=this.value"></textarea></div>
+    <div class="fi"><label>Data do procedimento previsto</label><input type="text" id="dp" placeholder="DD/MM/AAAA" maxlength="10" oninput="mD(this,'data_procedimento')"></div>
+    <div class="br"><button class="btn bs" onclick="gT(4)">← Voltar</button><button class="btn bp" onclick="gT(6)">Continuar →</button></div>
+  </div>
+</div>
+
+<div class="card" id="s6">
+  <div class="ch"><div class="ci">🔍</div><div><div class="ct">Revise suas respostas</div><div class="cs">Confira antes de enviar</div></div></div>
+  <div class="cb">
+    <div class="ib">Verifique se tudo está correto. Se precisar corrigir algo, clique em <strong>Voltar e corrigir</strong>.</div>
+    <div id="RC"></div>
+    <div class="br"><button class="btn bs" onclick="gT(5)">← Voltar e corrigir</button><button class="btn bw" onclick="confirmar()">📲 Confirmar e enviar</button></div>
+  </div>
+</div>
+
+<div class="card" id="ss">
+  <div class="ch"><div class="ci">✅</div><div><div class="ct">Formulário enviado!</div><div class="cs">Suas respostas foram encaminhadas</div></div></div>
+  <div class="cb">
+    <div class="sc">
+      <div class="se">🎉</div>
+      <div class="st" id="SN">Obrigado!</div>
+      <div class="ss">Suas respostas foram enviadas para a equipe médica.<br>Você receberá as orientações em breve.</div>
+    </div>
+    <div class="ib">
+      <div style="font-size:13px;font-weight:600;color:var(--navy);margin-bottom:7px">Deseja também enviar o arquivo da ficha?</div>
+      <div style="font-size:13px;color:var(--mu);line-height:1.8;margin-bottom:13px">Toque no botão abaixo para abrir a ficha completa e depois compartilhe pelo WhatsApp com a clínica.</div>
+      <button class="btn bt" onclick="abrirPDF()" style="width:100%;margin-bottom:9px">📄 Abrir ficha para enviar</button>
+      <div style="text-align:center;margin-top:7px">
+        <div class="bob">👇</div>
+        <div style="font-size:12px;color:#1a4a7a;margin-top:3px;line-height:1.5"><strong>iPhone:</strong> Toque em ⎋ Compartilhar → WhatsApp<br><strong>Android:</strong> Salvar PDF → WhatsApp → enviar arquivo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+const WA="5521999362308";
+const T=6;
+let C=1;
+const D={nome:"",nascimento:"",peso:"",altura:1.50,procedimento:"",sexo:"",alergia:"",alergia_qual:"",latex:"",comorbidades:[],creatinina:"",outros_comorb:"",prob_anest:[],mets:"",saude_geral:"",exausto:"",emagrecimento:"",velocidade:"",atividade:"",cinetose:"",fumante:"",meds_nenhum:false,meds:[],med_outros:"",obs:"",data_procedimento:""};
+
+const MD={
+  antihipertensivos:{l:"💓 Anti-hipertensivos e antiarrítmicos",i:["Losartana (Cozaar, Aradois)","Valsartana (Diovan)","Enalapril (Renitec)","Ramipril (Triatec)","Lisinopril (Zestril)","Atenolol (Ablok)","Metoprolol (Seloken)","Carvedilol (Coreg)","Bisoprolol (Concor)","Anlodipino (Norvasc)","Nifedipina (Adalat)","Hidroclorotiazida (Clortiazida)","Furosemida (Lasix)","Espironolactona (Aldactone)","Digoxina (Digoxin)","Amiodarona (Ancoron)"]},
+  anticoag:{l:"🩸 Anticoagulantes e antiplaquetários",i:["AAS / Aspirina (Aspirina, Bufferin)","Clopidogrel (Plavix)","Ticagrelor (Brilinta)","Warfarina (Coumadin, Marevan)","Rivaroxabana (Xarelto)","Apixabana (Eliquis)","Dabigatrana (Pradaxa)","Edoxabana (Lixiana)","Heparina (subcutânea)"]},
+  diabetes:{l:"🍬 Diabetes",i:["Metformina (Glifage, Glucoformin)","Glibenclamida (Daonil)","Glimepirida (Amaryl)","Sitagliptina (Januvia)","Vildagliptina (Galvus)","Empagliflozina (Jardiance)","Dapagliflozina (Forxiga)","Canagliflozina (Invokana)","Insulina (qualquer tipo)"]},
+  glp1:{l:"⚖️ Ozempic / Mounjaro / Saxenda e similares",g:true,w:"Retardam esvaziamento gástrico — pode exigir jejum prolongado",i:["Semaglutida semanal (Ozempic, Wegovy)","Tirzepatida (Mounjaro, Zepbound)","Liraglutida diária (Victoza, Saxenda)","Dulaglutida (Trulicity)","Exenatida (Byetta, Bydureon)"]},
+  colesterol:{l:"📊 Colesterol (estatinas e outros)",i:["Sinvastatina (Zocor)","Atorvastatina (Lipitor, Citalor)","Rosuvastatina (Crestor)","Pitavastatina (Livalo)","Ezetimiba (Zetia)","Fenofibrato (Lipanon)"]},
+  pulm:{l:"🫁 Asma / DPOC",i:["Salbutamol (Aerolin, Ventolin)","Formoterol (Foradil)","Budesonida inalatória (Pulmicort)","Outros broncodilatadores"]},
+  outros:{l:"💊 Outros",i:["Antidepressivos e ansiolíticos","Lítio (Carbolitium)","Levotiroxina (Puran T4, Euthyrox)","Metimazol (Tapazol)","Prednisona / Outros corticoides orais"]},
+  implantes:{l:"💉 Implantes hormonais",i:["Implante hormonal subcutâneo (pellet)","Testosterona (injeção, gel ou adesivo)","Gestrinona","Oxandrolona (Anavar)","GH / Hormônio do crescimento"]},
+  fito:{l:"🌿 Fitoterápicos e suplementos",i:["Ginkgo biloba","Ômega-3 (alta dose)","Valeriana","Erva de São João (Hypericum)","Alho em cápsula (alta dose)","Gengibre em cápsula"]}
+};
+
+const CL={has:"Hipertensão arterial",dm:"Diabetes mellitus",ic:"Insuficiência cardíaca",dac:"Doença coronariana / infarto prévio / angina",avc:"AVC / Ataque isquêmico transitório",fa:"Fibrilação atrial (FA)",arritmia:"Outras arritmias cardíacas",dvp:"Doença vascular periférica",irc:"Doença renal crônica",pulm:"Doença pulmonar",outros_comorb:"Outras condições",nenhuma:"Nenhuma das anteriores"};
+const PL={nao:"Não",nunca:"Nunca fiz cirurgia",nvpo:"Náuseas e vômitos",intubacao:"Dificuldade de intubação",resp:"Problemas respiratórios",consciencia:"Consciência intraoperatória",hm:"Hipertermia Maligna",outros_anest:"Outros"};
+
+function bMeds(){
+  const c=document.getElementById('med-cats');
+  Object.keys(MD).forEach(k=>{
+    const m=MD[k];
+    const d=document.createElement('div');
+    d.className='mc'+(m.g?' gp':'');
+    d.innerHTML=`<button class="mh" onclick="tC('${k}')"><span>${m.l} <span class="badge" id="bd-${k}" style="display:none">0</span></span><span class="ma" id="ar-${k}">▼</span></button><div class="mb" id="mb-${k}">${m.w?`<div class="wb">⚠️ ${m.w}</div>`:''}<div class="mg" id="mg-${k}"></div></div>`;
+    c.appendChild(d);
+    const g=document.getElementById('mg-'+k);
+    m.i.forEach(item=>{
+      const nm=item.includes('(')?item.split('(')[0].trim():item;
+      const br=item.match(/\(([^)]+)\)/)?.[1]||'';
+      const b=document.createElement('button');
+      b.className='mp';b.setAttribute('data-cat',k);
+      b.innerHTML=`<span class="mb2"><span class="mc2">✓</span></span><span><span class="mn">${nm}</span>${br?`<span class="mbr">${br}</span>`:''}</span>`;
+      b.onclick=()=>tM(item,k,b);
+      g.appendChild(b);
+    });
+  });
+}
+
+function tM(item,cat,btn){
+  D.meds_nenhum=false;document.getElementById('NB').classList.remove('sl');
+  if(D.meds.includes(item)){D.meds=D.meds.filter(m=>m!==item);btn.classList.remove('sl');}
+  else{D.meds.push(item);btn.classList.add('sl');}
+  const n=MD[cat].i.filter(i=>D.meds.includes(i)).length;
+  const bd=document.getElementById('bd-'+cat);
+  n>0?(bd.textContent=n,bd.style.display='inline'):bd.style.display='none';
+}
+
+function tC(k){
+  document.getElementById('mb-'+k).classList.toggle('op');
+  document.getElementById('ar-'+k).classList.toggle('op');
+}
+
+function tN(){
+  D.meds_nenhum=!D.meds_nenhum;
+  const nb=document.getElementById('NB');
+  if(D.meds_nenhum){nb.classList.add('sl');D.meds=[];document.querySelectorAll('.mp.sl').forEach(b=>b.classList.remove('sl'));Object.keys(MD).forEach(k=>{document.getElementById('bd-'+k).style.display='none';});}
+  else nb.classList.remove('sl');
+}
+
+function sR(key,val,btn){
+  D[key]=val;
+  const p=btn.closest('.rg')||btn.parentElement;
+  p.querySelectorAll('.op').forEach(o=>o.classList.remove('sl'));
+  btn.classList.add('sl');
+  if(key==='sexo'||key==='nascimento')chkI();
+}
+
+function sC(key,val,btn){
+  D[key]=D[key]||[];
+  const excl=['nao','nunca'];
+  if(excl.some(e=>D[key].includes(e))){D[key]=D[key].filter(v=>!excl.includes(v));document.querySelectorAll(`#${key==='comorbidades'?'cg':'pg'} .op`).forEach(o=>{const ov=o.getAttribute('onclick')||'';if(excl.some(e=>ov.includes(`'${e}'`)))o.classList.remove('sl');});}
+  if(D[key].includes(val)){D[key]=D[key].filter(v=>v!==val);btn.classList.remove('sl');}
+  else{D[key].push(val);btn.classList.add('sl');}
+  if(key==='comorbidades'&&val==='irc')sI('crb',D[key].includes('irc'));
+}
+
+function sX(key,val,btn,clr){
+  if(clr){D[key]=[val];document.getElementById(key==='comorbidades'?'cg':'pg').querySelectorAll('.op').forEach(o=>o.classList.remove('sl'));if(key==='comorbidades')sI('crb',false);}
+  else{D[key]=D[key]||[];D[key]=D[key].filter(v=>!['nao','nunca'].includes(v));if(D[key].includes(val)){D[key]=D[key].filter(v=>v!==val);btn.classList.remove('sl');return;}D[key].push(val);}
+  btn.classList.add('sl');
+}
+
+function sI(id,show){document.getElementById(id).style.display=show?'block':'none';}
+
+function mD(el,key){
+  let v=el.value.replace(/\D/g,'');
+  if(v.length>=3)v=v.slice(0,2)+'/'+v.slice(2);
+  if(v.length>=6)v=v.slice(0,5)+'/'+v.slice(5,9);
+  el.value=v;D[key]=v;
+  if(key==='nascimento')chkI();
+}
+
+function uH(v){D.altura=parseFloat(v);document.getElementById('HD').innerHTML=parseFloat(v).toFixed(2).replace('.',',')+' <span>m</span>';}
+
+function gA(){
+  const d=D.nascimento;if(!d||d.length<10)return null;
+  const[dd,mm,yy]=d.split('/').map(Number);if(!dd||!mm||!yy||yy<1900)return null;
+  const t=new Date();let a=t.getFullYear()-yy;
+  if(t.getMonth()+1<mm||(t.getMonth()+1===mm&&t.getDate()<dd))a--;
+  return a>=0&&a<130?a:null;
+}
+
+function chkI(){document.getElementById('fs').style.display=(gA()>=65)?'block':'none';}
+function bmi(){return D.peso&&D.altura?(D.peso/Math.pow(D.altura,2)).toFixed(1):null;}
+
+function gT(n){
+  document.getElementById('s'+C)?.classList.remove('ac');
+  C=n;
+  const el=document.getElementById('s'+n);
+  if(el)el.classList.add('ac');
+  uP();window.scrollTo({top:0,behavior:'smooth'});
+  if(n===6)bRev();
+}
+
+function uP(){
+  const pb=document.getElementById('PB');pb.innerHTML='';
+  for(let i=1;i<=T;i++){const d=document.createElement('div');d.className='ps'+(i<C?' dn':i===C?' ac':'');pb.appendChild(d);}
+  document.getElementById('PL').textContent=`Seção ${C} de ${T}`;
+}
+
+function bRev(){
+  const ag=gA(),bm=bmi();
+  const cL=(D.comorbidades||[]).filter(c=>c!=='nenhuma'&&c!=='outros_comorb').map(c=>CL[c]).filter(Boolean);
+  if(D.comorbidades.includes('outros_comorb')&&D.outros_comorb)cL.push(D.outros_comorb);
+  const pL=(D.prob_anest||[]).map(p=>PL[p]).filter(Boolean);
+  let h=`<div class="sh" style="margin-top:6px">Identificação</div>`;
+  h+=ri('Nome',D.nome);h+=ri('Nascimento',D.nascimento+(ag?` (${ag} anos)`:''));h+=ri('Sexo',D.sexo==='M'?'Masculino':D.sexo==='F'?'Feminino':'—');
+  h+=ri('Peso / Altura',(D.peso||'—')+' kg / '+D.altura.toFixed(2)+' m'+(bm?` (IMC ${bm})`:''));h+=ri('Procedimento',D.procedimento||'não informado');
+  h+=`<div class="sh" style="margin-top:13px">Histórico de Saúde</div>`;
+  h+=ri('Alergia',D.alergia==='sim'?`Sim — ${D.alergia_qual||'não especificada'}`:'Não');
+  h+=ri('Látex',D.latex==='sim'?'Alergia a látex':D.latex==='nao'?'Sem alergia':D.latex==='nao_sei'?'Não sabe':'—');
+  h+=ri('Comorbidades',cL.length>0?cL.join(', '):'nenhuma');
+  if(D.creatinina)h+=ri('Creatinina',D.creatinina==='normal'?'Normal (≤ 1,2)':D.creatinina==='alta'?'Alterada (> 1,2 mg/dL)':'Não sabe');
+  h+=ri('Anestesia prévia',pL.length>0?pL.join(', '):'—');
+  h+=`<div class="sh" style="margin-top:13px">Capacidade Física</div>`;
+  h+=ri('Escada/caminhada',D.mets==='sim'?'Sem dificuldade':D.mets==='dif'?'Com dificuldade':D.mets==='nao'?'Não consegue':'—');
+  h+=ri('Saúde geral',{muito_boa:'Muito boa',boa:'Boa',regular:'Regular',ruim:'Ruim'}[D.saude_geral]||'—');
+  h+=ri('Cinetose',D.cinetose==='sim'?'Sim':D.cinetose==='nao'?'Não':'—');
+  h+=ri('Tabagismo',D.fumante==='nao'?'Não fumante':D.fumante==='sim'?'Fumante/ex-fumante':'—');
+  if(ag>=65){h+=ri('Fadiga',D.exausto==='sim'?'Sim':'Não');h+=ri('Perda de peso',D.emagrecimento==='sim'?'Sim (>4,5kg)':'Não');h+=ri('Lentidão',D.velocidade==='sim'?'Sim':'Não');h+=ri('Atividade física',D.atividade==='sim'?'Pratica':'Não pratica');}
+  h+=`<div class="sh" style="margin-top:13px">Medicamentos</div>`;
+  if(D.meds_nenhum)h+=`<p style="font-size:13px;color:var(--mu);padding:5px 0">Nenhum medicamento em uso regular</p>`;
+  else if(!D.meds.length&&!D.med_outros)h+=`<p style="font-size:13px;color:var(--mu);padding:5px 0">Nenhum selecionado</p>`;
+  else h+=`<div style="font-size:13px;line-height:1.9">${D.meds.map(m=>`<div>• ${m}</div>`).join('')}${D.med_outros?`<div>• ${D.med_outros}</div>`:''}</div>`;
+  if(D.obs)h+=`<div class="sh" style="margin-top:13px">Observações</div><p style="font-size:13px;line-height:1.6">${D.obs}</p>`;
+  document.getElementById('RC').innerHTML=h;
+}
+
+function ri(k,v){if(!v||v==='—')return'';return`<div class="ri"><span class="rk">${k}</span><span class="rv">${v}</span></div>`;}
+
+function cSc(){
+  const ag=gA(),com=D.comorbidades||[],meds=D.meds||[],prob=D.prob_anest||[];
+  let ap=0;if(D.sexo==='F')ap++;if(D.fumante==='nao')ap++;if(prob.includes('nvpo')||D.cinetose==='sim')ap++;
+  let rc=0;if(com.includes('ic'))rc++;if(com.includes('dac'))rc++;if(com.includes('avc'))rc++;if(D.creatinina==='alta')rc++;if(meds.includes('Insulina (qualquer tipo)'))rc++;
+  let fr=null;
+  if(ag&&ag>=65){fr=0;if(D.exausto==='sim')fr++;if(D.emagrecimento==='sim')fr++;if(D.velocidade==='sim')fr++;if(D.atividade==='nao')fr++;if(com.filter(c=>c!=='nenhuma').length>=5)fr++;}
+  let ch=null;
+  if(com.includes('fa')){ch=0;if(com.includes('ic'))ch++;if(com.includes('has'))ch++;if(ag&&ag>=75)ch+=2;else if(ag&&ag>=65)ch++;if(com.includes('dm'))ch++;if(com.includes('avc'))ch+=2;if(com.includes('dac')||com.includes('dvp'))ch++;if(D.sexo==='F')ch++;}
+  const nH=meds.filter(m=>MD.antihipertensivos.i.includes(m)).length;
+  const nD=meds.filter(m=>MD.diabetes.i.includes(m)).length;
+  const tG=meds.some(m=>MD.glp1.i.includes(m));
+  const tA=meds.some(m=>MD.anticoag.i.includes(m));
+  const tI=meds.some(m=>MD.implantes.i.includes(m));
+  let nv='verde';const mt=[];
+  const aR=t=>{nv='vermelho';mt.push({c:'r',t});};
+  const aA=t=>{if(nv==='verde')nv='amarelo';mt.push({c:'a',t});};
+  if(rc>=3)aR('RCRI ≥ 3 — alto risco cardíaco perioperatório');
+  if(fr!==null&&fr>=3)aR('Fragilidade significativa (≥ 3 critérios FRAIL)');
+  if(ch!==null&&ch>=4)aR('CHA₂DS₂-VASc ≥ 4 em paciente com FA');
+  if(prob.some(p=>!['nao','nunca'].includes(p)))aA('Histórico de intercorrência em anestesia prévia');
+  if(tA)aA('Uso de anticoagulante ou antiplaquetário — orientar sobre suspensão pré-operatória');
+  if(rc===2)aA('RCRI = 2 — risco cardiovascular intermediário');
+  if(fr!==null&&fr===2)aA('Pré-fragilidade identificada (2 critérios FRAIL)');
+  if(D.mets==='nao')aA('Capacidade funcional muito limitada (< 4 METs)');
+  if(tG)aA('Uso de análogo GLP-1 — avaliar protocolo de jejum estendido');
+  if(tI)aA('Uso de implante hormonal — avaliar impacto cardiovascular e na coagulação');
+  if(meds.includes('Insulina (qualquer tipo)')||nD>=2)aA('Uso de insulina ou ≥ 2 antidiabéticos — revisar protocolo de suspensão pré-operatória');
+  if(nH>=2)aA('Uso de ≥ 2 anti-hipertensivos — avaliar necessidade de exames cardiológicos complementares');
+  if(D.latex==='sim')aA('Alergia a látex relatada — planejar ambiente livre de látex');
+  return{ap,rc,fr,ch,nv,mt,ag};
+}
+
+function bWA(sc){
+  const{ap,rc,fr,ch,nv,mt,ag}=sc,bm=bmi();
+  const cL=(D.comorbidades||[]).filter(c=>c!=='nenhuma'&&c!=='outros_comorb').map(c=>CL[c]).filter(Boolean);
+  if(D.comorbidades.includes('outros_comorb')&&D.outros_comorb)cL.push(D.outros_comorb);
+  const pL=(D.prob_anest||[]).map(p=>PL[p]).filter(Boolean);
+  const nT=nv==='verde'?'VERDE - Avaliacao no dia':nv==='amarelo'?'AMARELO - Recomenda-se contato previo':'VERMELHO - Consulta presencial recomendada';
+  const S='--------------------';
+  const L=[
+    '*LETHEON CARE — AVALIACAO PRE-ANESTESICA*',
+    `${new Date().toLocaleDateString('pt-BR')} ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`,
+    S,`*TRIAGEM: ${nT}*`,S,
+    '*IDENTIFICACAO*',
+    `Nome: ${D.nome||'nao informado'}`,
+    `Nascimento: ${D.nascimento||'-'}${ag?` (${ag} anos)`:''}`,
+    `Sexo: ${D.sexo==='M'?'Masculino':D.sexo==='F'?'Feminino':'-'}`,
+    `Peso: ${D.peso?D.peso+' kg':'-'} | Altura: ${D.altura.toFixed(2)} m${bm?` | IMC: ${bm}`:''}`,
+    `Procedimento: ${D.procedimento||'nao informado'}`,
+    D.data_procedimento?`Data prevista: ${D.data_procedimento}`:'',
+    S,'*HISTORICO*',
+    `Alergia: ${D.alergia==='sim'?`Sim - ${D.alergia_qual||'nao especificada'}`:'Nao'}`,
+    `Latex: ${D.latex==='sim'?'Alergia relatada':D.latex==='nao'?'Sem alergia':'Nao informado'}`,
+    `Comorbidades: ${cL.length>0?cL.join(', '):'nenhuma'}`,
+    D.creatinina?`Creatinina: ${D.creatinina==='normal'?'Normal (ate 1,2)':D.creatinina==='alta'?'Alterada (acima 1,2 mg/dL)':'Nao sabe'}`:'',
+    `Anestesia previa: ${pL.length>0?pL.join(', '):'Nao'}`,
+    S,'*CAPACIDADE FISICA*',
+    `METs: ${D.mets==='sim'?'4 METs ou mais':D.mets==='dif'?'Limitacao moderada':D.mets==='nao'?'Menos de 4 METs':'-'}`,
+    `Tabagismo: ${D.fumante==='nao'?'Nao fumante':D.fumante==='sim'?'Fumante/ex-fumante':'-'}`,
+    `Cinetose: ${D.cinetose==='sim'?'Sim':D.cinetose==='nao'?'Nao':'-'}`,
+    fr!==null?`FRAIL: ${fr}/5 - ${fr<=1?'Robusto':fr===2?'Pre-fragil':'Fragil'}`:'',
+    S,'*MEDICAMENTOS*',
+    D.meds_nenhum?'Nenhum medicamento em uso regular':D.meds.length?D.meds.map(m=>`- ${m}`).join('\n')+(D.med_outros?`\n- ${D.med_outros}`:''):'Nenhum selecionado',
+    S,'*ESCORES*',
+    `Apfel: ${ap}/3 - ${ap<=1?'Baixo risco':ap===2?'Risco moderado':'Alto risco'}`,
+    `  > Apfel ${ap}: opioide pos-op dose baixa ou ausente`,
+    `  > Apfel ${ap+1}: opioide pos-op dose plena`,
+    `RCRI: ${rc}/5 - ${rc===0?'Muito baixo (~0,4%)':rc===1?'Baixo (~1%)':rc===2?'Moderado (~2,4%)':'Alto (~5,4%)'}`,
+    fr!==null?`FRAIL: ${fr}/5 - ${fr<=1?'Robusto':fr===2?'Pre-fragil':'Fragil'}`:'FRAIL: nao aplicavel (menos de 65 anos)',
+    ch!==null?`CHA2DS2-VASc: ${ch}/9 - ${ch<=1?'Baixo':ch<=3?'Moderado':'Alto'}`:'CHA2DS2-VASc: nao aplicavel (sem FA)',
+    mt.length?`${S}\n*PONTOS DE ATENCAO*\n${mt.map(m=>`${m.c==='r'?'[ATENCAO]':'[-]'} ${m.t}`).join('\n')}`:'',
+    D.obs?`${S}\n*OBSERVACOES*\n${D.obs}`:'',
+    S,'_Enviado via formulario de triagem pre-anestesica_'
+  ];
+  return L.filter(l=>l).join('\n');
+}
+
+function confirmar(){
+  const sc=cSc();
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(bWA(sc))}`,'_blank');
+  document.getElementById('PA').style.display='none';
+  document.querySelectorAll('.card').forEach(c=>c.classList.remove('ac'));
+  document.getElementById('ss').classList.add('ac');
+  const n=D.nome?D.nome.split(' ')[0]:'';
+  document.getElementById('SN').textContent=`Obrigado${n?', '+n:''}!`;
+  C=99;
+}
+
+function abrirPDF(){gPDF(cSc());}
+
+function gPDF(sc){
+  const{ap,rc,fr,ch,nv,mt,ag}=sc,bm=bmi(),hoje=new Date().toLocaleDateString('pt-BR');
+  const cL=(D.comorbidades||[]).filter(c=>c!=='nenhuma'&&c!=='outros_comorb').map(c=>CL[c]).filter(Boolean);
+  if(D.comorbidades.includes('outros_comorb')&&D.outros_comorb)cL.push(D.outros_comorb);
+  const pL=(D.prob_anest||[]).map(p=>PL[p]).filter(Boolean);
+  const tc={verde:{i:'✅',t:'Avaliação no dia do procedimento',s:'Perfil de baixo risco. Encaminhar orientações de jejum, exames pré-operatórios e termo de consentimento.',bg:'#e6f8f0',bd:'#a8dfc5',c:'#1e8a5e'},amarelo:{i:'⚠️',t:'Recomenda-se contato prévio',s:'Pontos de atenção identificados. Sugere-se teleconsulta ou contato telefônico para orientações individualizadas.',bg:'#fef8ec',bd:'#f0d080',c:'#9a6a00'},vermelho:{i:'🔴',t:'Consulta presencial recomendada',s:'Fatores de risco significativos. Avaliação presencial antes do procedimento é fortemente recomendada.',bg:'#fdecea',bd:'#f0b0aa',c:'#c0392b'}}[nv];
+  const aC=ap<=1?'#1e8a5e':ap===2?'#e67e22':'#c0392b';
+  const rC=rc<=1?'#1e8a5e':rc===2?'#e67e22':'#c0392b';
+  const fC=fr===null?'#888':fr<=1?'#1e8a5e':fr===2?'#e67e22':'#c0392b';
+  const cC=ch===null?'#888':ch<=1?'#1e8a5e':ch<=3?'#e67e22':'#c0392b';
+  const mH=D.meds_nenhum?'<em>Nenhum medicamento em uso regular</em>':D.meds.length?[...D.meds,D.med_outros||''].filter(Boolean).map(m=>`<span style="display:inline-block;background:#e6f6f3;color:#1a7a6e;border-radius:5px;padding:2px 8px;font-size:11px;margin:2px 3px 2px 0;font-weight:500">${m}</span>`).join(''):'<em>Nenhum selecionado</em>';
+  const aH=mt.length?mt.map(m=>`<div style="display:flex;gap:9px;align-items:flex-start;padding:8px 12px;border-radius:8px;margin-bottom:5px;font-size:13px;background:${m.c==='r'?'#fdecea':'#fef8ec'};border:1px solid ${m.c==='r'?'#f0b0aa':'#f0d080'};color:${m.c==='r'?'#8a1a14':'#7a5500'}"><span>${m.c==='r'?'🔴':'⚠️'}</span><span>${m.t}</span></div>`).join(''):`<div style="display:flex;gap:9px;align-items:flex-start;padding:8px 12px;border-radius:8px;font-size:13px;background:#e8f4fd;border:1px solid #a8cef0;color:#1a4a7a"><span>✅</span><span>Nenhum fator de risco significativo identificado.</span></div>`;
+  function sc2(tt,sb,v,mx,cl,lb,dc,nt){return`<div style="border:1.5px solid #ddd8d0;border-radius:10px;overflow:hidden;background:white"><div style="background:#0f2240;color:white;padding:8px 12px"><div style="font-size:11px;font-weight:600;letter-spacing:.3px">${tt}</div><div style="font-size:10px;opacity:.6;margin-top:1px">${sb}</div></div><div style="padding:12px"><div style="font-family:Georgia,serif;font-size:30px;font-weight:700;color:#0f2240;line-height:1">${v}${typeof v==='number'?`<span style="font-size:12px;color:#aaa">/${mx}</span>`:''}</div><div style="font-size:13px;font-weight:600;color:${cl};margin:3px 0">${lb}</div><div style="font-size:12px;color:#5a5a5a;line-height:1.4">${dc}</div>${nt?`<div style="font-size:11px;color:#0f2240;background:#f0f4fa;border-radius:6px;padding:5px 7px;margin-top:7px;line-height:1.7;white-space:pre-line">${nt}</div>`:''}</div></div>`;}
+  function rw(k,v){if(!v||v==='—')return'';return`<div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid #ddd8d0;font-size:13px"><span style="color:#5a5a5a;min-width:125px;flex-shrink:0">${k}</span><span style="color:#1c1c1c;font-weight:500">${v}</span></div>`;}
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Letheon Care — Pré-Anestésica — ${D.nome||'Paciente'}</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:system-ui,sans-serif;background:#f8f4ee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pg{max-width:760px;margin:0 auto;padding:22px 16px 36px}.pb{page-break-before:always;padding-top:22px}.pbtn{display:block;width:100%;max-width:320px;margin:0 auto 14px;background:#1a7a6e;color:white;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;text-align:center}.phi{text-align:center;font-size:12px;color:#5a5a5a;margin-bottom:22px}.sg{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:16px}@media print{.pbtn,.phi{display:none!important}body{background:white}.pg{padding:10px}}</style></head>
+
+<body><div class="pg">
+<button class="pbtn" onclick="window.print()">🖨️ Salvar como PDF / Imprimir</button>
+<p class="phi">Após salvar, envie o arquivo pelo WhatsApp para a clínica</p>
+<div style="background:#0f2240;color:white;border-radius:12px;padding:20px 20px 16px;margin-bottom:16px"><div style="font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e8b96a;margin-bottom:5px">Letheon Care</div><div style="font-family:Georgia,serif;font-size:21px;font-weight:700;margin-bottom:2px">Avaliação Pré-Anestésica</div><div style="font-size:12px;color:rgba(255,255,255,.5)">Resumo das respostas · ${hoje}</div></div>
+<div style="display:flex;align-items:flex-start;gap:13px;padding:13px 16px;border-radius:10px;border:1.5px solid ${tc.bd};background:${tc.bg};margin-bottom:16px"><span style="font-size:22px">${tc.i}</span><div><div style="font-size:15px;font-weight:700;color:${tc.c}">${tc.t}</div><div style="font-size:12px;color:${tc.c};opacity:.85;margin-top:2px;line-height:1.5">${tc.s}</div></div></div>
+<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0f2240;margin:14px 0 7px;padding-left:9px;border-left:3px solid #c9973a">Identificação</div>
+${rw('Nome',D.nome)}${rw('Nascimento',D.nascimento+(ag?` (${ag} anos)`:''))}${rw('Sexo',D.sexo==='M'?'Masculino':D.sexo==='F'?'Feminino':'—')}${rw('Peso / Altura',(D.peso||'—')+' kg / '+D.altura.toFixed(2)+' m'+(bm?` — IMC ${bm}`:''))}${rw('Procedimento',D.procedimento||'não informado')}${D.data_procedimento?rw('Data prevista',D.data_procedimento):''}
+<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0f2240;margin:14px 0 7px;padding-left:9px;border-left:3px solid #c9973a">Histórico de Saúde</div>
+${rw('Alergia',D.alergia==='sim'?`Sim — ${D.alergia_qual||'não especificada'}`:'Não')}${rw('Látex',D.latex==='sim'?'Alergia a látex':D.latex==='nao'?'Sem alergia':'Não informado')}${rw('Comorbidades',cL.length?cL.join(', '):'nenhuma')}${D.creatinina?rw('Creatinina',D.creatinina==='normal'?'Normal (≤ 1,2 mg/dL)':D.creatinina==='alta'?'Alterada (> 1,2 mg/dL)':'Não sabe'):''}${rw('Anestesia prévia',pL.length?pL.join(', '):'Não')}
+<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0f2240;margin:14px 0 7px;padding-left:9px;border-left:3px solid #c9973a">Capacidade Física</div>
+${rw('METs',D.mets==='sim'?'≥ 4 METs':D.mets==='dif'?'Limitação moderada':D.mets==='nao'?'< 4 METs':'—')}${rw('Saúde geral',{muito_boa:'Muito boa',boa:'Boa',regular:'Regular',ruim:'Ruim'}[D.saude_geral]||'—')}${rw('Tabagismo',D.fumante==='nao'?'Não fumante':D.fumante==='sim'?'Fumante/ex-fumante':'—')}${rw('Cinetose',D.cinetose==='sim'?'Sim':D.cinetose==='nao'?'Não':'—')}${ag>=65?rw('Fadiga',D.exausto==='sim'?'Sim':'Não')+rw('Perda de peso',D.emagrecimento==='sim'?'Sim (>4,5 kg)':'Não')+rw('Lentidão',D.velocidade==='sim'?'Sim':'Não')+rw('Atividade física',D.atividade==='sim'?'Pratica':'Não pratica'):''}
+<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0f2240;margin:14px 0 7px;padding-left:9px;border-left:3px solid #c9973a">Medicamentos em uso</div>
+<div style="padding:7px 0;font-size:13px;line-height:1.9">${mH}</div>
+${D.obs?`<div style="font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0f2240;margin:14px 0 7px;padding-left:9px;border-left:3px solid #c9973a">Observações</div><div style="font-size:13px;line-height:1.6;padding:5px 0">${D.obs}</div>`:''}
+<div style="font-size:10px;color:#aaa;margin-top:18px;padding-top:10px;border-top:1px solid #ddd8d0;line-height:1.6">⚕️ Instrumento auxiliar de triagem. Não substitui avaliação clínica presencial. Gerado em ${hoje}.</div>
+<div class="pb">
+<div style="background:#0f2240;color:white;border-radius:12px 12px 0 0;padding:16px 20px"><div style="font-family:Georgia,serif;font-size:19px;font-weight:700">Letheon Care — Escores Clínicos</div><div style="font-size:12px;color:rgba(255,255,255,.5);margin-top:2px">${D.nome||'Paciente'}${D.data_procedimento?' · '+D.data_procedimento:''} · ${hoje}</div></div>
+<div style="background:#fdfbf8;border:1px solid #ddd8d0;border-top:none;border-radius:0 0 12px 12px;padding:18px">
+<div style="display:flex;align-items:flex-start;gap:11px;padding:12px 15px;border-radius:10px;border:1.5px solid ${tc.bd};background:${tc.bg};margin-bottom:16px"><span style="font-size:21px">${tc.i}</span><div><div style="font-size:14px;font-weight:700;color:${tc.c}">${tc.t}</div><div style="font-size:12px;color:${tc.c};opacity:.85;margin-top:2px;line-height:1.5">${tc.s}</div></div></div>
+<div style="background:#f0f4fa;border-radius:8px;padding:11px 14px;margin-bottom:16px;font-size:13px;line-height:1.8"><strong style="color:#0f2240">${D.nome||'—'}</strong>${ag?` · ${ag} anos`:''}${D.sexo?` · ${D.sexo==='M'?'Masculino':'Feminino'}`:''}${bm?` · IMC: ${bm}`:''}${D.procedimento?` · <em>${D.procedimento}</em>`:''}${cL.length?`<br><span style="color:#5a5a5a">Comorbidades: ${cL.join(', ')}</span>`:''}${D.alergia==='sim'?`<br><span style="color:#c0392b">Alergia: ${D.alergia_qual||'não especificada'}</span>`:''}${D.latex==='sim'?`<br><span style="color:#c0392b">Alergia a látex</span>`:''}</div>
+<div class="sg">
+${sc2('Risco de Náusea e Vômito Pós-Op','Apfel Score',ap,3,aC,ap<=1?'Baixo Risco':ap===2?'Risco Moderado':'Alto Risco',ap<=1?'Baixa probabilidade de NVPO':ap===2?'Considerar profilaxia':'Profilaxia combinada indicada',`Apfel ${ap} — opioide pós-op em dose baixa ou ausente\nApfel ${ap+1} — opioide pós-op em dose plena`)}
+${sc2('Risco Cardíaco Perioperatório','RCRI / Lee',rc,5,rC,rc===0?'Muito Baixo (~0,4%)':rc===1?'Baixo (~1%)':rc===2?'Moderado (~2,4%)':'Alto (~5,4%)','Risco de evento cardíaco maior em cirurgia não cardíaca','')}
+${fr!==null?sc2('Avaliação de Fragilidade','FRAIL Scale',fr,5,fC,fr<=1?'Robusto':fr===2?'Pré-frágil':'Frágil',fr<=1?'Sem sinais de fragilidade':fr===2?'Atenção ao risco aumentado':'Risco elevado de complicações',''):sc2('Avaliação de Fragilidade','FRAIL Scale','—',5,'#888','Não aplicável','Paciente abaixo de 65 anos','')}
+${ch!==null?sc2('Risco Tromboembólico (FA)','CHA₂DS₂-VASc',ch,9,cC,ch===0?'Baixo':ch<=2?'Baixo-Moderado':ch<=3?'Moderado':'Alto',ch<=1?'Baixo risco tromboembólico':ch<=2?'Considerar anticoagulação':'Anticoagulação geralmente indicada',''):sc2('Risco Tromboembólico','CHA₂DS₂-VASc','—',9,'#888','Não aplicável','Sem fibrilação atrial diagnosticada','')}
+</div>
+<div style="font-size:13px;font-weight:600;color:#0f2240;margin-bottom:7px">Pontos de Atenção</div>${aH}
+<div style="font-size:10px;color:#aaa;margin-top:14px;padding-top:10px;border-top:1px solid #ddd8d0;line-height:1.6">⚕️ Instrumento auxiliar de triagem. Não substitui a avaliação clínica presencial.</div>
+</div></div>
+</div></body></html>`;
+  const enc="data:text/html;charset=utf-8,"+encodeURIComponent(html);
+  const a=document.createElement('a');a.href=enc;a.download=`pre-anestesica-${(D.nome||'paciente').replace(/\s+/g,'-')}.html`;document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+bMeds();uP();
+</script>
+
+</body>
+</html>
